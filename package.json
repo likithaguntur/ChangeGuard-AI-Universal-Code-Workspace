@@ -1,0 +1,29 @@
+{
+  "name": "change-guard-ai-universal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "server": "node server/index.js",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "java-parser": "^3.0.1",
+    "JSCPP": "^2.0.9",
+    "lucide-react": "^0.468.0",
+    "marked": "^18.4.0",
+    "pyodide": "^314.0.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.70.0"
+  }
+}
