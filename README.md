@@ -1,67 +1,220 @@
-# Change Guard AI — Universal Code Workspace
+# Change Guard AI – Universal Code Workspace
 
-A React + Vite starter for a split-screen coding workspace:
-- Left: code editor, language selector, upload and download.
-- Right: output viewer with preview and console tabs.
-- Frontend demos: HTML, CSS, SVG, JSON, Markdown, and browser-side JavaScript.
-- Other language selections clearly show that a secure backend runner must be connected.
+A multi-language coding workspace designed to write, execute, preview, and review code in one place.
 
-## Import into Google Antigravity
+Change Guard AI combines a code editor, live output preview, backend-powered code execution, and rule-based static code analysis in a single developer workspace.
 
-1. Download and extract `change-guard-ai-universal-antigravity.zip`.
-2. Open Antigravity.
-3. Select **Open Folder** and choose the extracted `change-guard-ai-universal` folder.
-4. Open the integrated terminal in that folder.
-5. Install dependencies and start the development server:
+## Overview
 
-   ```bash
-   npm install
-   npm run dev
-   ```
+Change Guard AI provides a split-screen development environment where developers can write code on the left and view execution results or previews on the right.
 
-6. Open the local URL printed in the terminal (usually `http://localhost:5173`).
+The application supports multiple programming languages and content formats through browser-based previews and a Node.js backend execution service.
 
-## Build for deployment
+## Key Features
+
+- **Code Workspace:** Split-screen editor and output interface.
+- **Multi-Language Support:** Language selection for HTML, CSS, JavaScript, Python, SQL, C, C++, Java, SVG, JSON, and Markdown.
+- **Code Execution:** Backend execution support for Python, SQL, C, C++, and Java.
+- **Live Preview:** Preview HTML, CSS, SVG, JSON, and Markdown content.
+- **JavaScript Execution:** Browser-based JavaScript execution with console output.
+- **Static Code Review:** Rule-based analysis to identify selected risky coding patterns and potential issues.
+- **Console Output:** Displays execution results, errors, and console messages.
+- **Runtime Health Check:** Checks the availability of backend execution runtimes.
+- **File Operations:** Upload and download code files.
+
+## Technology Stack
+
+### Frontend
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Vite
+- Lucide React
+
+### Backend
+- Node.js
+- Node.js Worker Threads
+- Pyodide
+- Java Parser
+- JSCPP
+- SQLite
+
+## Supported Languages and Formats
+
+| Language / Format | Implementation |
+|---|---|
+| HTML | Sandboxed iframe preview |
+| CSS | Browser-based preview |
+| JavaScript | Browser-side execution |
+| Python | Pyodide-based backend execution |
+| SQL | In-memory SQLite execution |
+| C | Native compiler or JSCPP fallback |
+| C++ | Native compiler or JSCPP fallback |
+| Java | JDK execution or limited transpiler fallback |
+| SVG | Preview |
+| JSON | Preview |
+| Markdown | Preview using Marked |
+
+**Note:** Some fallback execution implementations support only a subset of their respective languages. They should not be considered full replacements for native language runtimes.
+
+## Project Structure
+
+```text
+change-guard-ai-universal/
+│
+├── scripts/
+│   └── dev.mjs
+│
+├── server/
+│   ├── index.js
+│   ├── python-worker.mjs
+│   ├── cpp-worker.mjs
+│   └── java-worker.mjs
+│
+├── src/
+│   ├── App.jsx
+│   ├── main.jsx
+│   ├── styles.css
+│   └── utils/
+│       ├── codeReview.js
+│       └── previewBuilder.js
+│
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── run.cmd
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+For native execution paths, install the relevant runtime tools:
+- Python is handled through Pyodide.
+- GCC for native C execution.
+- G++ for native C++ execution.
+- JDK for native Java execution.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/likithaguntur/ChangeGuard-AI-Universal-Code-Workspace.git
+```
+
+### Step 2: Navigate to the Project
+
+```bash
+cd ChangeGuard-AI-Universal-Code-Workspace
+```
+
+### Step 3: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 4: Start the Application
+
+```bash
+npm run dev
+```
+
+Open the local development URL displayed in the terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+### Step 5: Build for Production
 
 ```bash
 npm run build
 ```
 
-The production frontend will be generated in `dist/`.
+The production frontend files will be generated inside the `dist/` directory.
 
-## Important execution and security notes
+## Backend API
 
-This is a frontend starter, not a universal secure code-execution service.
+The backend provides the following endpoints:
 
-- HTML and SVG previews run in sandboxed iframes.
-- JavaScript currently runs in a browser-side demo context. Do not treat this as a hardened security boundary for untrusted code.
-- Python, C, C++, Java, and SQL are represented in the UI but require backend runner adapters before they can execute.
-- For real multi-language execution, build an authenticated backend that dispatches jobs to isolated containers or dedicated runtimes with strict CPU, memory, time, filesystem, and network limits.
-- Never expose provider API keys in frontend code. Keep secrets on the server.
-- AI image generation requires a configured image-generation service; image-generation source code cannot create images without such a service.
+### Runtime Health Check
 
-## Suggested backend API contract
+```http
+GET /api/health
+```
 
-`POST /api/execute`
+Checks available execution runtimes.
 
-Request:
+### Code Execution
+
+```http
+POST /api/execute
+Content-Type: application/json
+```
+
+Example request:
+
 ```json
 {
   "language": "python",
-  "source": "print('hello')"
+  "source": "print('Hello from Change Guard AI!')"
 }
 ```
 
-Response:
-```json
-{
-  "status": "success",
-  "stdout": "hello\n",
-  "stderr": "",
-  "artifacts": [
-    { "name": "plot.png", "mimeType": "image/png", "url": "/api/jobs/job-id/artifacts/plot.png" }
-  ]
-}
-```
+The backend returns execution status, standard output, and error information.
 
-The frontend can then route each artifact to a suitable viewer: text/console, image, HTML preview, JSON, CSV/table, audio, or video.
+## Code Review
+
+The application includes a rule-based static code review utility.
+
+It checks selected patterns such as:
+
+- Dynamic code execution patterns.
+- Potential HTML injection sinks.
+- Insecure external HTTP asset references.
+- Missing image alternative text.
+- Potentially destructive SQL statements.
+- Possible hardcoded credentials.
+
+The analyzer reports matching rules and provides a summary when no warnings are detected.
+
+**Note:** This is rule-based static analysis, not an AI-powered code review engine.
+
+## Security Considerations
+
+Change Guard AI includes iframe previews, worker threads, execution timeouts, and backend runtime checks.
+
+However, these mechanisms do not provide complete operating-system or container-level isolation.
+
+- Do not use the current execution service as a hardened sandbox for untrusted code.
+- Worker threads and execution timeouts are not substitutes for OS-level security.
+- Native C, C++, and Java execution require additional isolation for production use.
+- Avoid exposing secrets, credentials, or API keys in source code.
+- Production deployment should use properly isolated execution environments with resource, filesystem, and network restrictions.
+
+## Future Enhancements
+
+- Stronger isolated execution environments.
+- Expanded programming language compatibility.
+- Enhanced static code analysis.
+- AI-assisted code explanations and suggestions.
+- Improved deployment and runtime management.
+
+## Author
+
+**G. Likitha Sai**
+
+GitHub: https://github.com/likithaguntur
+
+LinkedIn: https://linkedin.com/in/likitha-sai-g-29b9b631a/
+
+---
+
+**Change Guard AI – One Workspace. Multiple Languages. Smarter Development.**
