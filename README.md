@@ -1,62 +1,72 @@
 # Change Guard AI – Universal Code Workspace
 
-A multi-language coding workspace designed to write, execute, preview, and review code in one place.
-
-Change Guard AI combines a code editor, live output preview, backend-powered code execution, and rule-based static code analysis in a single developer workspace.
+A browser-based coding workspace that brings multiple programming languages, live previews, code execution, and static code review together in one interface.
 
 ## Overview
 
-Change Guard AI provides a split-screen development environment where developers can write code on the left and view execution results or previews on the right.
+**Change Guard AI** is a universal code workspace designed to make coding, testing, and previewing easier. It provides a split-screen environment where developers can write code on the left and view the output on the right.
 
-The application supports multiple programming languages and content formats through browser-based previews and a Node.js backend execution service.
+The application supports multiple programming languages and frontend formats, with an integrated backend execution service for supported languages.
 
-## Key Features
+## Features
 
-- **Code Workspace:** Split-screen editor and output interface.
-- **Multi-Language Support:** Language selection for HTML, CSS, JavaScript, Python, SQL, C, C++, Java, SVG, JSON, and Markdown.
-- **Code Execution:** Backend execution support for Python, SQL, C, C++, and Java.
+- **Code Editor:** Write and edit code in a simple workspace.
+- **Multi-language Support:** Work with JavaScript, Python, SQL, C, C++, and Java.
 - **Live Preview:** Preview HTML, CSS, SVG, JSON, and Markdown content.
-- **JavaScript Execution:** Browser-based JavaScript execution with console output.
-- **Static Code Review:** Rule-based analysis to identify selected risky coding patterns and potential issues.
-- **Console Output:** Displays execution results, errors, and console messages.
-- **Runtime Health Check:** Checks the availability of backend execution runtimes.
+- **JavaScript Execution:** Run JavaScript code and view console output.
+- **Backend Code Execution:** Execute supported languages through a Node.js backend.
+- **Static Code Review:** Detect selected risky patterns and potential coding issues using rule-based checks.
+- **Output Viewer:** View program output, errors, and previews.
 - **File Operations:** Upload and download code files.
+- **Responsive Workspace:** Split-screen editor and output interface.
 
 ## Technology Stack
 
-### Frontend
-- React.js
-- JavaScript
-- HTML5
-- CSS3
-- Vite
-- Lucide React
-
-### Backend
-- Node.js
-- Node.js Worker Threads
-- Pyodide
-- Java Parser
-- JSCPP
-- SQLite
+| Area | Technologies |
+|---|---|
+| Frontend | React 18, JavaScript |
+| Build Tool | Vite |
+| Backend | Node.js |
+| Python Runtime | Pyodide |
+| C/C++ Execution | JSCPP / Native Compiler |
+| Java Execution | Java Parser / JDK |
+| SQL Execution | SQLite |
+| Icons | Lucide React |
 
 ## Supported Languages and Formats
 
-| Language / Format | Implementation |
+| Language / Format | Support |
 |---|---|
-| HTML | Sandboxed iframe preview |
-| CSS | Browser-based preview |
 | JavaScript | Browser-side execution |
-| Python | Pyodide-based backend execution |
+| Python | Pyodide-based execution |
 | SQL | In-memory SQLite execution |
-| C | Native compiler or JSCPP fallback |
-| C++ | Native compiler or JSCPP fallback |
+| C | JSCPP or native compiler |
+| C++ | JSCPP or native compiler |
 | Java | JDK execution or limited transpiler fallback |
-| SVG | Preview |
-| JSON | Preview |
-| Markdown | Preview using Marked |
+| HTML | Live preview |
+| CSS | Live preview |
+| SVG | Live preview |
+| JSON | Output preview |
+| Markdown | Rendered preview |
 
-**Note:** Some fallback execution implementations support only a subset of their respective languages. They should not be considered full replacements for native language runtimes.
+**Note:** Some language features and libraries may have compatibility limitations depending on the runtime available.
+
+## Static Code Review
+
+The project includes a rule-based static code review utility.
+
+It checks for selected patterns such as:
+
+- Use of `eval()` and `exec()`.
+- Dynamic function construction.
+- Potential HTML injection patterns.
+- Inline HTML event handlers.
+- Insecure HTTP URLs.
+- Missing image alternative text.
+- Destructive SQL statements.
+- Possible hardcoded credentials.
+
+The review is based on predefined rules and does not use an AI model.
 
 ## Project Structure
 
@@ -64,7 +74,6 @@ The application supports multiple programming languages and content formats thro
 change-guard-ai-universal/
 │
 ├── scripts/
-│   └── dev.mjs
 │
 ├── server/
 │   ├── index.js
@@ -74,18 +83,17 @@ change-guard-ai-universal/
 │
 ├── src/
 │   ├── App.jsx
-│   ├── main.jsx
-│   ├── styles.css
 │   └── utils/
 │       ├── codeReview.js
 │       └── previewBuilder.js
 │
+├── .gitignore
 ├── index.html
 ├── package.json
 ├── package-lock.json
-├── vite.config.js
+├── README.md
 ├── run.cmd
-└── README.md
+└── vite.config.js
 ```
 
 ## Installation and Setup
@@ -96,125 +104,56 @@ change-guard-ai-universal/
 - npm
 - Git
 
-For native execution paths, install the relevant runtime tools:
-- Python is handled through Pyodide.
-- GCC for native C execution.
-- G++ for native C++ execution.
-- JDK for native Java execution.
-
-### Step 1: Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/likithaguntur/ChangeGuard-AI-Universal-Code-Workspace.git
 ```
 
-### Step 2: Navigate to the Project
+### 2. Open the Project
 
 ```bash
 cd ChangeGuard-AI-Universal-Code-Workspace
 ```
 
-### Step 3: Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Step 4: Start the Application
+### 4. Start the Application
 
 ```bash
 npm run dev
 ```
 
-Open the local development URL displayed in the terminal, usually:
-
-```text
-http://localhost:5173
-```
-
-### Step 5: Build for Production
-
-```bash
-npm run build
-```
-
-The production frontend files will be generated inside the `dist/` directory.
+Open the local URL displayed in the terminal to access the application.
 
 ## Backend API
 
-The backend provides the following endpoints:
+The backend provides the following API endpoints:
 
-### Runtime Health Check
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Check runtime availability |
+| POST | `/api/execute` | Execute supported programming language code |
 
-```http
-GET /api/health
-```
+The execution endpoint accepts a language and source code in the request body.
 
-Checks available execution runtimes.
-
-### Code Execution
-
-```http
-POST /api/execute
-Content-Type: application/json
-```
-
-Example request:
+Example:
 
 ```json
 {
   "language": "python",
-  "source": "print('Hello from Change Guard AI!')"
+  "source": "print('Hello, World!')"
 }
 ```
 
-The backend returns execution status, standard output, and error information.
-
-## Code Review
-
-The application includes a rule-based static code review utility.
-
-It checks selected patterns such as:
-
-- Dynamic code execution patterns.
-- Potential HTML injection sinks.
-- Insecure external HTTP asset references.
-- Missing image alternative text.
-- Potentially destructive SQL statements.
-- Possible hardcoded credentials.
-
-The analyzer reports matching rules and provides a summary when no warnings are detected.
-
-**Note:** This is rule-based static analysis, not an AI-powered code review engine.
-
 ## Security Considerations
 
-Change Guard AI includes iframe previews, worker threads, execution timeouts, and backend runtime checks.
+This project is a development and demonstration workspace.
 
-However, these mechanisms do not provide complete operating-system or container-level isolation.
-
-- Do not use the current execution service as a hardened sandbox for untrusted code.
-- Worker threads and execution timeouts are not substitutes for OS-level security.
-- Native C, C++, and Java execution require additional isolation for production use.
-- Avoid exposing secrets, credentials, or API keys in source code.
-- Production deployment should use properly isolated execution environments with resource, filesystem, and network restrictions.
-
-## Future Enhancements
-
-- Stronger isolated execution environments.
-- Expanded programming language compatibility.
-- Enhanced static code analysis.
-- AI-assisted code explanations and suggestions.
-- Improved deployment and runtime management.
-
-## Author
-
-**G. Likitha Sai**
-
-GitHub: https://github.com/likithaguntur
-
-LinkedIn: https://linkedin.com/in/likitha-sai-g-29b9b631a/
-
----
-
-**Change Guard AI – One Workspace. Multiple Languages. Smarter Development.**
+- Code execution uses worker threads and execution timeouts.
+- Request bodies have a size limit.
+- The execution
