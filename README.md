@@ -156,4 +156,27 @@ This project is a development and demonstration workspace.
 
 - Code execution uses worker threads and execution timeouts.
 - Request bodies have a size limit.
-- The execution
+- - The execution service applies a timeout to limit long-running tasks.
+- Request bodies are restricted by a size limit.
+- Runtime compatibility depends on the installed tools and available execution environment.
+- Worker threads and timeouts do not provide complete security isolation.
+- This project is not intended for running untrusted code in a production environment.
+
+## Future Enhancements
+
+- Improve language runtime compatibility.
+- Add more programming language support.
+- Enhance static code review rules.
+- Improve error reporting and debugging.
+- Introduce stronger execution isolation.
+
+## Author
+
+**G. Likitha Sai**
+
+- GitHub: https://github.com/likithaguntur
+- LinkedIn: https://linkedin.com/in/likitha-sai-g-29b9b631a/
+
+---
+
+
